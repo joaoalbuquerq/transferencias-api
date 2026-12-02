@@ -7,25 +7,25 @@ import java.util.UUID;
 public class Transferencia {
 
     private UUID id;
-    private Integer contaOrigem;
-    private Integer contaDestino;
+    private String contaOrigem;
+    private String contaDestino;
     private BigDecimal valor;
     private Instant criadoEm;
     private String comprovanteKey;
 
-    public Integer getContaOrigem() {
+    public String getContaOrigem() {
         return contaOrigem;
     }
 
-    public void setContaOrigem(Integer contaOrigem) {
+    public void setContaOrigem(String contaOrigem) {
         this.contaOrigem = contaOrigem;
     }
 
-    public Integer getContaDestino() {
+    public String getContaDestino() {
         return contaDestino;
     }
 
-    public void setContaDestino(Integer contaDestino) {
+    public void setContaDestino(String contaDestino) {
         this.contaDestino = contaDestino;
     }
 
