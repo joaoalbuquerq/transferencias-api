@@ -1,5 +1,6 @@
-package com.quack_tech.transferencias_api.infra.exceptions;
+package com.quack_tech.transferencias_api.infra;
 
+import com.quack_tech.transferencias_api.infra.exceptions.TransferenciaNaoEncontradaException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.validation.FieldError;

@@ -4,7 +4,6 @@ import com.quack_tech.transferencias_api.domain.Transferencia;
 import com.quack_tech.transferencias_api.dto.TransferenciaRequest;
 import com.quack_tech.transferencias_api.infra.exceptions.TransferenciaNaoEncontradaException;
 import com.quack_tech.transferencias_api.repository.TransferenciaRepository;
-import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;

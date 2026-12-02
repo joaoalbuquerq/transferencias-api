@@ -4,9 +4,13 @@ import com.quack_tech.transferencias_api.dto.TransferenciaRequest;
 import com.quack_tech.transferencias_api.dto.TransferenciaResponse;
 import com.quack_tech.transferencias_api.service.TransferenciaService;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;          // ✅
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -17,6 +21,7 @@ import java.util.UUID;
 @RequestMapping("/transferencias")
 public class TransferenciaController {
 
+    private static final Logger log = (Logger) LoggerFactory.getLogger(TransferenciaController.class);
 
     private final TransferenciaService service;
 
@@ -25,8 +30,9 @@ public class TransferenciaController {
     }
 
     @PostMapping
-    public ResponseEntity<TransferenciaResponse> criar(@Valid @RequestBody TransferenciaRequest request){
+    public ResponseEntity<TransferenciaResponse> criar(@Valid @RequestBody TransferenciaRequest request, @AuthenticationPrincipal Jwt jwt){
         var response = TransferenciaResponse.from(service.criar(request));
+        log.info("Transferência: " + response.id() + " criada por: " + jwt.getSubject());
 
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
