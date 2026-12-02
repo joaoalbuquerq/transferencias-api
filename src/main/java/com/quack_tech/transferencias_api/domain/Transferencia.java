@@ -1,17 +1,47 @@
 package com.quack_tech.transferencias_api.domain;
 
+import com.quack_tech.transferencias_api.dto.TransferenciaRequest;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
+@Entity
 public class Transferencia {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     private String contaOrigem;
     private String contaDestino;
     private BigDecimal valor;
+
+    @CreationTimestamp
     private Instant criadoEm;
     private String comprovanteKey;
+
+    public Transferencia(String contaOrigem, String contaDestino, BigDecimal valor) {
+        this.contaOrigem = contaOrigem;
+        this.contaDestino = contaDestino;
+        this.valor = valor;
+    }
+
+    public Transferencia(UUID id, String contaOrigem, String contaDestino, BigDecimal valor, Instant criadoEm, String comprovanteKey) {
+        this.id = id;
+        this.contaOrigem = contaOrigem;
+        this.contaDestino = contaDestino;
+        this.valor = valor;
+        this.criadoEm = criadoEm;
+        this.comprovanteKey = comprovanteKey;
+    }
+
+    public Transferencia() {
+    }
 
     public String getContaOrigem() {
         return contaOrigem;
