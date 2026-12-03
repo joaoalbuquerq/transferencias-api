@@ -7,12 +7,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import org.hibernate.annotations.CreationTimestamp;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-public class Transferencia {
+public class Transferencia implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

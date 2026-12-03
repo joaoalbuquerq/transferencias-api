@@ -8,6 +8,7 @@ import com.quack_tech.transferencias_api.infra.exceptions.TransferenciaNaoEncont
 import com.quack_tech.transferencias_api.repository.TransferenciaRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -35,6 +36,7 @@ public class TransferenciaService {
         return transferencia;
     }
 
+    @Cacheable(value = "transferencias", key = "#id")
     public Transferencia buscar(UUID id){
         return repository.findById(id).orElseThrow( () -> new TransferenciaNaoEncontradaException(id));
     }
