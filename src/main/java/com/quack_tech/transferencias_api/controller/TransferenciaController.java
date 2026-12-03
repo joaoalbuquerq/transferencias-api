@@ -13,8 +13,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.io.IOException;
 import java.net.URI;
 import java.util.UUID;
 
@@ -47,6 +49,13 @@ public class TransferenciaController {
     @GetMapping("/{id}")
     public ResponseEntity<TransferenciaResponse> buscar(@PathVariable UUID id){
         return ResponseEntity.ok(TransferenciaResponse.from(service.buscar(id)));
+    }
+
+    @PostMapping("/{id}/comprovante")
+    public ResponseEntity<?> anexarComprovante(@RequestParam("arquivo")MultipartFile arquivo, @PathVariable UUID id) throws IOException {
+        service.anexarComprovante(id,arquivo);
+
+        return ResponseEntity.noContent().build();
     }
 
 }
